@@ -12,6 +12,7 @@ function ColorSchemesExample() {
             <Nav.Link href="/">SCAN</Nav.Link>
             <Nav.Link href="/calculator">CALCULATOR</Nav.Link>
             <Nav.Link href="/history">HISTORY</Nav.Link>
+            <Nav.Link href="/agentic-solver">AGENTIC SOLVER</Nav.Link>
           </Nav>
         </Container>
       </Navbar>

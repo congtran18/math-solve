@@ -5,6 +5,7 @@ import Navbar from './component/navbar';
 import Scan from './component/scan';
 import Calculator from './component/calculator';
 import History from './component/history';
+import AgenticSolver from './component/agentic-solver';
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
           <Route path="/" element={<Scan />} />
           <Route path="Calculator" element={<Calculator />} />
           <Route path="History" element={<History />} />
+          <Route path="Agentic-Solver" element={<AgenticSolver />} />
         </Routes>
       </div>
       </BrowserRouter>
