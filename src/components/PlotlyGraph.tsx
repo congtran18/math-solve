@@ -21,7 +21,7 @@ export default function PlotlyGraph({ expression }: { expression: string }) {
     void Plotly.newPlot(
       container,
       [{ x: xVals, y: yVals, type: 'scatter', mode: 'lines', name: expression }],
-      { title: expression, xaxis: { title: 'x' }, yaxis: { title: 'y' } },
+      { title: { text: expression }, xaxis: { title: { text: 'x' } }, yaxis: { title: { text: 'y' } } },
       { responsive: true },
     );
 

@@ -1,5 +1,5 @@
 import * as math from 'mathjs';
-import type { PlotDataTrace, PlotLayout } from 'plotly.js-dist';
+import type { Layout, ScatterData } from 'plotly.js-dist';
 
 export interface ComplexNumberValue {
   re: number;
@@ -9,8 +9,8 @@ export interface ComplexNumberValue {
 export type SolverResultItem = number | string | ComplexNumberValue;
 
 export interface PlotConfig {
-  data: PlotDataTrace[];
-  layout: PlotLayout;
+  data: ScatterData[];
+  layout: Partial<Layout>;
 }
 
 export interface AgentReasoningStep {
@@ -60,8 +60,8 @@ function parseLinearEquation(fragment: string): LinearEquation | null {
   }
 
   const rawSlope = match[1];
-  let slope = 1;
-  if (rawSlope === '-' ) {
+  let slope: number;
+  if (rawSlope === '-') {
     slope = -1;
   } else if (rawSlope === '' || rawSlope === '+') {
     slope = 1;
@@ -180,7 +180,7 @@ export function buildLinearPlotData(
       },
     ],
     layout: {
-      title: 'Linear System Intersection',
+      title: { text: 'Linear System Intersection' },
       paper_bgcolor: 'rgba(0,0,0,0)',
       plot_bgcolor: 'rgba(0,0,0,0)',
       font: { color: '#94a3b8' },
@@ -207,7 +207,7 @@ export function buildFunctionPlotData(
     yVals.push(Number(math.evaluate(expr, { x: roundedX })));
   }
 
-  const traces: PlotDataTrace[] = [
+  const traces: ScatterData[] = [
     {
       x: xVals,
       y: yVals,
@@ -243,7 +243,7 @@ export function buildFunctionPlotData(
   return {
     data: traces,
     layout: {
-      title: `Function Plot: f(x) = ${expr}`,
+      title: { text: `Function Plot: f(x) = ${expr}` },
       paper_bgcolor: 'rgba(0,0,0,0)',
       plot_bgcolor: 'rgba(0,0,0,0)',
       font: { color: '#94a3b8' },
