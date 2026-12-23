@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Build stage. Node 26 is the current LTS line (nodejs.org index); the image tag is pinned for reproducible builds.
-FROM node:26.14.0-alpine3.25 AS build
+FROM node:26.15.1-alpine3.25 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
